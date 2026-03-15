@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - iLourSari</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="js/mockData.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+<body class="dashboard">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="fas fa-shopping-bag"></i>
+      </div>
+      <div class="sidebar-title">
+        <h2>iLourSari</h2>
+        <p>Admin Panel</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard">
+        <i class="fas fa-chart-line"></i>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="inventory">
+        <i class="fas fa-boxes"></i>
+        <span>Inventory</span>
+      </button>
+      <button class="nav-item" data-page="sales">
+        <i class="fas fa-receipt"></i>
+        <span>Sales</span>
+      </button>
+      <button class="nav-item" data-page="products">
+        <i class="fas fa-tag"></i>
+        <span>Products</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="header-left">
+        <h1 id="pageTitle">Welcome Back</h1>
+      </div>
+      <div class="header-right">
+        <div class="notification-wrapper">
+          <button class="header-icon-btn" id="notificationBtn">
+            <i class="fas fa-bell"></i>
+          </button>
+          <div class="notification-panel hidden" id="notificationPanel">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+        <button class="header-icon-btn" id="settingsBtn">
+          <i class="fas fa-cog"></i>
+        </button>
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-details">
+            <p class="user-name" id="userName">Admin User</p>
+            <p class="user-role">Administrator</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-content">
+      <!-- Dashboard Page (Default) -->
+      <div id="dashboard-page" class="page-content">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <h3 class="kpi-title">Daily Sales</h3>
+              <div class="kpi-icon success">
+                <i class="fas fa-chart-line"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="dailySales">₱0.00</div>
+            <div class="kpi-change positive">
+              <i class="fas fa-arrow-up"></i> 12% from yesterday
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <h3 class="kpi-title">Inventory Value</h3>
+              <div class="kpi-icon info">
+                <i class="fas fa-box"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="inventoryValue">₱0.00</div>
+            <div class="kpi-change">
+              <i class="fas fa-info-circle"></i> Across 3 Branches
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <h3 class="kpi-title">Today's Transactions</h3>
+              <div class="kpi-icon success">
+                <i class="fas fa-shopping-cart"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="todayTransactions">0</div>
+            <div class="kpi-change">
+              <i class="fas fa-info-circle"></i> Across Branches
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <h3 class="kpi-title">Low Stock Items</h3>
+              <div class="kpi-icon danger">
+                <i class="fas fa-exclamation-circle"></i>
+              </div>
+            </div>
+            <div class="kpi-value" id="lowStockCount">0</div>
+            <div class="kpi-change negative">
+              <i class="fas fa-exclamation-triangle"></i> Require Attention
+            </div>
+          </div>
+        </div>
+
+        <!-- Sales Trend Chart -->
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3>Sales Trend</h3>
+            <div class="chart-filter">
+              <button class="filter-btn active" data-filter="week">This Week</button>
+              <button class="filter-btn" data-filter="month">This Month</button>
+              <button class="filter-btn" data-filter="year">This Year</button>
+            </div>
+          </div>
+          <div class="chart-area" id="salesChart"></div>
+        </div>
+
+        <!-- Branch Overview Table -->
+        <div class="table-container">
+          <div class="table-header">
+            <h3>Branch Overview</h3>
+            <p class="text-muted">Sales, Inventory, and efficiency for each branch</p>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Branch Name</th>
+                <th>Total Sales</th>
+                <th>Inventory Value</th>
+                <th>Orders</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="branchTable">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Inventory Page -->
+      <div id="inventory-page" class="page-content hidden">
+        <div class="table-container">
+          <div class="table-header">
+            <h3>Inventory Management</h3>
+            <input type="text" class="form-input" placeholder="Search products..." id="inventorySearch" style="max-width: 300px;">
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Main Branch</th>
+                <th>2nd Branch</th>
+                <th>3rd Branch</th>
+                <th>Total Stock</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTable">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sales Page -->
+      <div id="sales-page" class="page-content hidden">
+        <div class="table-container">
+          <div class="table-header">
+            <h3>Sales Transactions</h3>
+            <div style="display: flex; gap: 10px;">
+              <select class="form-input" id="branchFilter" style="max-width: 200px;">
+                <option value="">All Branches</option>
+              </select>
+              <select class="form-input" id="paymentFilter" style="max-width: 200px;">
+                <option value="">All Payment Methods</option>
+                <option value="cash">Cash</option>
+                <option value="gcash">GCash</option>
+              </select>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Branch</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="salesTable">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Products Page -->
+      <div id="products-page" class="page-content hidden">
+        <div class="table-container">
+          <div class="table-header">
+            <h3>Product Catalog</h3>
+            <button class="btn btn-primary" id="addProductBtn">
+              <i class="fas fa-plus"></i> Add Product
+            </button>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Barcode</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/chart.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard - iLourSari</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/customer.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="js/mockData.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+<body class="customer-page">
+  <!-- Navigation -->
+  <nav class="customer-nav">
+    <div class="nav-brand">
+      <i class="fas fa-shopping-bag"></i>
+      <span>iLourSari</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" data-page="home">
+        <i class="fas fa-home"></i> Home
+      </button>
+      <button class="nav-link" data-page="branches">
+        <i class="fas fa-map-marker-alt"></i> Branches
+      </button>
+      <button class="nav-link" data-page="orders">
+        <i class="fas fa-history"></i> My Orders
+      </button>
+      <button class="nav-link" data-page="reserve">
+        <i class="fas fa-calendar"></i> Reserve
+      </button>
+    </div>
+    <div class="user-menu">
+      <div class="user-profile">
+        <div class="user-avatar" id="userAvatar">C</div>
+        <div>
+          <div style="font-weight: 600;" id="userName">Customer</div>
+          <div style="font-size: 12px; color: var(--text-light);">Customer</div>
+        </div>
+      </div>
+      <a href="#" class="logout-link" id="logoutBtn">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Page Container -->
+  <div class="container">
+    <!-- Home Page -->
+    <div id="home-page" class="page-content">
+      <div class="hero">
+        <h1>Welcome to iLourSari Lourdes Store</h1>
+        <p>Your trusted source for quality products at great prices</p>
+      </div>
+
+      <div class="products-header">
+        <h2>Featured Products</h2>
+        <div class="filter-group">
+          <select id="categoryFilter" class="form-input" style="max-width: 200px;">
+            <option value="">All Categories</option>
+          </select>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="form-input" 
+            placeholder="Search products..."
+            style="max-width: 300px;"
+          >
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Branches Page -->
+    <div id="branches-page" class="page-content hidden">
+      <h2 style="margin-bottom: var(--spacing-2xl);">Our Branches</h2>
+      <div class="branches-grid" id="branchesGrid">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Orders Page -->
+    <div id="orders-page" class="page-content hidden">
+      <h2 style="margin-bottom: var(--spacing-2xl);">My Orders</h2>
+      <div class="orders-container" id="ordersContainer">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Reservation Page -->
+    <div id="reserve-page" class="page-content hidden">
+      <h2 style="margin-bottom: var(--spacing-2xl);">Make a Reservation</h2>
+      <form id="reservationForm" class="reservation-form">
+        <div class="form-group">
+          <label class="form-label">Select Branch</label>
+          <select id="reserveBranch" class="form-input" required>
+            <option value="">-- Choose a Branch --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Product</label>
+          <select id="reserveProduct" class="form-input" required>
+            <option value="">-- Choose a Product --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Quantity</label>
+          <input 
+            type="number" 
+            id="reserveQuantity" 
+            class="form-input"
+            min="1"
+            value="1"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Preferred Pickup Date</label>
+          <input 
+            type="date" 
+            id="reserveDate" 
+            class="form-input"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea 
+            id="reserveNotes" 
+            class="form-input"
+            placeholder="Any special requests..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full btn-large">
+          <i class="fas fa-check"></i> Create Reservation
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalProductName">Product</h2>
+        <button type="button" class="modal-close" id="closeModal">&times;</button>
+      </div>
+      <div style="margin-bottom: var(--spacing-lg);">
+        <div style="font-size: 3rem; text-align: center; margin-bottom: var(--spacing-md);" id="modalProductImage"></div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--border-gray);">
+          <div>
+            <div style="font-size: 12px; color: var(--text-light); margin-bottom: 4px;">Price</div>
+            <div style="font-size: 24px; font-weight: bold; color: var(--primary-green);" id="modalProductPrice">₱0.00</div>
+          </div>
+          <div>
+            <div style="font-size: 12px; color: var(--text-light); margin-bottom: 4px;">Stock</div>
+            <div style="font-size: 24px; font-weight: bold;" id="modalProductStock">0</div>
+          </div>
+        </div>
+        <div style="margin-bottom: var(--spacing-lg);">
+          <label class="form-label">Quantity:</label>
+          <input 
+            type="number" 
+            id="modalQuantity" 
+            class="form-input"
+            min="1"
+            value="1"
+          >
+        </div>
+        <div style="display: flex; gap: var(--spacing-md);">
+          <button type="button" id="addToCartBtn" class="btn btn-primary w-full">
+            <i class="fas fa-shopping-cart"></i> Reserve
+          </button>
+          <button type="button" class="btn btn-secondary w-full" id="closeModalBtn">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/customer.js"></script>
+</body>
+</html>

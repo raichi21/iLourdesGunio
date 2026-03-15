@@ -1,0 +1,316 @@
+/* iLourSari - Staff Dashboard Styles */
+
+.staff-container {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: var(--spacing-lg);
+}
+
+.staff-main {
+  overflow-y: auto;
+}
+
+.staff-sidebar {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-gray);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  height: fit-content;
+}
+
+/* Scanner Input */
+.scanner-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.scanner-label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  display: block;
+}
+
+.scanner-input-group {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+#staffBarcodeInput {
+  flex: 1;
+}
+
+#staffBarcodeBtn {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.scanner-method {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.scanner-method button {
+  flex: 1;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--border-gray);
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.scanner-method button.active {
+  background-color: var(--primary-green);
+  color: var(--white);
+  border-color: var(--primary-green);
+}
+
+/* Product Dropdown */
+#staffProductSelect {
+  width: 100%;
+  margin-bottom: var(--spacing-md);
+}
+
+#staffAddProductBtn {
+  width: 100%;
+}
+
+/* Product Details Card */
+.product-details-card {
+  background-color: var(--light-gray);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-lg);
+  min-height: 300px;
+}
+
+.product-details-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.product-details-empty i {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.5;
+}
+
+.product-details-content {
+  display: none;
+}
+
+.product-details-content.active {
+  display: block;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.detail-label {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: var(--font-size-sm);
+}
+
+.detail-value {
+  color: var(--text-light);
+  font-size: var(--font-size-sm);
+}
+
+.detail-value.primary {
+  color: var(--primary-green);
+  font-weight: 600;
+}
+
+/* Quantity Update Section */
+.quantity-update-section {
+  background-color: #dbeafe;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.quantity-update-section h4 {
+  margin-top: 0;
+  color: var(--info);
+}
+
+.quantity-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.quantity-input-group {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.quantity-input-group label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  min-width: 80px;
+}
+
+.quantity-input-group input {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.quantity-update-btn {
+  width: 100%;
+  padding: var(--spacing-sm);
+}
+
+/* Transaction Log */
+.transaction-log {
+  margin-bottom: var(--spacing-lg);
+}
+
+.transaction-log h4 {
+  margin-bottom: var(--spacing-md);
+}
+
+.transaction-item {
+  padding: var(--spacing-md);
+  background-color: var(--light-gray);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-xs);
+}
+
+.transaction-time {
+  color: var(--text-light);
+  font-size: var(--font-size-xs);
+}
+
+.transaction-details {
+  margin-top: var(--spacing-xs);
+  color: var(--text-dark);
+}
+
+/* Inventory Status Table */
+.inventory-status-table {
+  margin-top: var(--spacing-lg);
+}
+
+.inventory-status-table h4 {
+  margin-bottom: var(--spacing-md);
+}
+
+.inventory-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+  font-weight: 600;
+  font-size: var(--font-size-xs);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--border-gray);
+  margin-bottom: var(--spacing-sm);
+}
+
+.inventory-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) 0;
+  font-size: var(--font-size-xs);
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.inventory-row.header {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* Main Content Tables */
+.staff-tables {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.table-container h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.staff-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+}
+
+.staff-table thead {
+  background-color: var(--light-gray);
+  border-bottom: 2px solid var(--border-gray);
+}
+
+.staff-table th {
+  padding: var(--spacing-md);
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.staff-table td {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--border-gray);
+  font-size: var(--font-size-sm);
+}
+
+.staff-table tbody tr:hover {
+  background-color: var(--light-gray);
+}
+
+.quantity-cell {
+  font-weight: 600;
+  color: var(--primary-green);
+}
+
+.quantity-cell.low {
+  color: var(--error);
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .staff-container {
+    grid-template-columns: 1fr 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .staff-container {
+    grid-template-columns: 1fr;
+  }
+
+  .staff-sidebar {
+    height: auto;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .inventory-header,
+  .inventory-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
